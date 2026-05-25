@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style-login.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <img src="../assets/Imagens-Jogos/seta-esquerda.png"
+            alt="Seta apontando para a esquerda, simboliza a ação de voltar para a página anterior" width="70px"
+            onclick="voltarHome()">
+    </div>
+
+    <div class="main">
+
+        <div class="container">
+
+            <div class="coluna1">
+
+                <h2>Ainda não tem um login?</h2><br><br>
+
+                <h3>Então se cadastre aqui:</h3>
+
+                <button onclick="acessarCadastro()">
+                    Cadastrar-se
+                </button>
+
+            </div>
+
+            <div class="coluna2">
+
+                <div>
+                    <h3 class="usuario">Nome de Usuário:</h3>
+                    <input type="text" id="nome_usuario_input">
+                </div>
+
+                <div>
+                    <h3 class="senha">Senha:</h3>
+                    <input type="password" id="senha_usuario_input">
+                </div>
+
+                <button onclick="autenticarLogin()">
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="alerta_erro" class="alerta_erro">
+            <div id="cardErro">
+                <span id="mensagem_erro"></span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<script>
+
+    function voltarHome() {
+        window.location.href = '../index.html';
+    }
+
+    function acessarCadastro() {
+        window.location.href = '../Cadastro/cadastro.html';
+    }
+
+    function autenticarLogin() {
+        var nome_user = nome_usuario_input.value;
+        var senha_user = senha_usuario_input.value;
+
+        fetch("/usuarios/autenticar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                nomeUsuarioServer: nome_user,
+                senhaServer: senha_user
+            }),
+        })
+            .then(function (resposta) {
+
+                if (resposta.status == 201) {
+                    resposta.json().then(res => {
+                        sessionStorage.setItem('idUsuario', res[0].idUsuario);
+                        sessionStorage.setItem('nomeUsuario', res[0].nomeUsuario);
+                        window.location = '../index.html';
+                    })
+
+                } else {
+                    resposta.text().then(texto => {
+                        alerta_erro.style.display = 'block';
+                        cardErro.style.display = 'flex';
+                        mensagem_erro.innerHTML = texto;
+                    });
+                }
+            })
+    }
+
+</script>

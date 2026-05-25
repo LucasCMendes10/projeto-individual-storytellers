@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style-cadastro.css">
+    <script src="../js/sessao.js"></script>
+</head>
+
+<body>
+
+    <div class="header">
+        <img src="../assets/Imagens-Jogos/seta-esquerda.png"
+            alt="Seta apontando para a esquerda, simboliza a ação de voltar para a página anterior" width="70px"
+            onclick="acessarLogin()">
+    </div>
+
+    <div class="main">
+
+        <div class="container">
+
+            <div class="coluna1">
+
+                <div>
+                    <h3 class="nome_completo">Nome Completo:</h3>
+                    <input id="nome_completo_input" type="text" placeholder="Ex: Alan Moore">
+                </div>
+
+                <div>
+                    <h3 class="dtNasc">Data de Nascimento:</h3>
+                    <input id="dtNasc_input" type="date" placeholder="DD/MM/AAAA">
+                </div>
+
+                <div>
+                    <h3 class="usuario">Nome de Usuário:</h3>
+                    <input id="nome_usuario_input" type="text" placeholder="Mago_das_HQs80">
+                </div>
+
+                <div>
+                    <h3 class="senha">Senha:</h3>
+                    <input id="senha_usuario_input" type="password" placeholder="••••••••">
+                </div>
+                <div>
+                    <h3 class="confirmar_senha">Confirmar Senha:</h3>
+                    <input id="confirmacao_senha_input" type="password" placeholder="••••••••">
+                </div><br>
+
+                <button onclick="realizarCadastro()">
+                    Cadastrar-se
+                </button>
+
+            </div>
+
+            <div class="coluna2">
+
+                <h2>Já possui um cadastro?</h2><br><br>
+
+                <h3>Então faça seu login aqui:</h3>
+
+                <button onclick="acessarLogin()">
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="alerta_erro" class="alerta_erro">
+            <div id="cardErro">
+                <span id="mensagem_erro"></span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<script>
+
+    function acessarLogin() {
+        window.location.href = '../Login/login.html';
+    }
+
+    function realizarCadastro() {
+        var nome_completo = nome_completo_input.value;
+        var dtNasc = dtNasc_input.value;
+        var nome_user = nome_usuario_input.value;
+        var senha_user = senha_usuario_input.value;
+        var confirmar_senha = confirmacao_senha_input.value;
+
+        if (nome_completo == '') {
+            alerta_erro.style.display = 'block';
+            cardErro.style.display = 'flex';
+
+            mensagem_erro.innerHTML = "O campo do nome está inválido!";
+        } else if (dtNasc == '') {
+            alerta_erro.style.display = 'block';
+            cardErro.style.display = 'flex';
+
+            mensagem_erro.innerHTML = "O campo da data de nascimento está inválido!";
+        } else if (nome_user == '') {
+            alerta_erro.style.display = 'block';
+            cardErro.style.display = 'flex';
+
+            mensagem_erro.innerHTML = "O campo de nome de usuário está inválido!";
+        } else if (senha_user == '' || senha_user.length <= 5) {
+            alerta_erro.style.display = 'block';
+            cardErro.style.display = 'flex';
+
+            mensagem_erro.innerHTML = "O campo de senha está inválido! (no mínimo 6 caracteres)";
+        } else if (confirmar_senha == '' || confirmar_senha != senha_user) {
+            alerta_erro.style.display = 'block';
+            cardErro.style.display = 'flex';
+
+            mensagem_erro.innerHTML = "O campo de confirmar senha está inválido! (a senha precisa ser a mesma do campo anterior)";
+        } else {
+            fetch("/usuarios/cadastrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    nomeCompletoServer: nome_completo,
+                    dtNascServer: dtNasc,
+                    nomeUsuarioServer: nome_user,
+                    senhaServer: senha_user
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta");
+
+                    if (resposta.status == 201) {
+                        alerta_erro.style.display = 'block';
+                        cardErro.style.display = 'flex';
+                        mensagem_erro.innerHTML = "Cadastro realizado com sucesso! Redirecionando à tela de Login...";
+
+                        setTimeout(() => {
+                            window.location = '../Login/login.html';
+                        }, "2000");
+                    } else {
+                        resposta.text().then(texto => {
+                        alerta_erro.style.display = 'block';
+                        cardErro.style.display = 'flex';
+                        mensagem_erro.innerHTML = texto;
+                        });
+                    }
+                })
+        }
+
+    }
+
+</script>

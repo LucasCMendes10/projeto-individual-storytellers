@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleção de Jogos</title>
+    <link rel="stylesheet" href="style-jogos.css">
+</head>
+
+<body id="body">
+    <div class="header">
+
+        <div class="navbar" id="navbar">
+            <h1>
+                <a href="../index.html">
+                    StoryTellers
+                </a>
+            </h1>
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#jogar">
+                        Jogar
+                    </a>
+                </li>
+                <li>|</li>
+                <li>
+                    <a href="../Login/login.html">
+                        Login
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div id="background_aviso">
+            <div id="aviso_sem_login">
+                <p>
+                    Você precisa estar logado para jogar!
+                </p>
+    
+                <button onclick="fecharErroLogin()">
+                    Ok
+                </button>
+            </div>
+        </div>
+
+        <div id="jogar" class="selecao">
+            <h1>Selecione o jogo que deseja jogar</h1>
+
+            <div class="cards">
+
+                <div class="card jogo1">
+                    <h2>
+                        O Viajante
+                    </h2>
+
+                    <div class="capaV"></div>
+
+                    <div class="botoes">
+                        <button onclick="acessarPagJogo1()">
+                            Jogar
+                        </button>
+                        <button onclick="acessarDescJogo1()">
+                            Saiba mais
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- <div class="card jogo2">
+                    <h2>
+                        House of Secrets
+                    </h2>
+
+                    <div></div>
+
+                    <div class="botoes">
+                        <button onclick="acessarPagJogo2()">
+                            Jogar
+                        </button>
+                        <button onclick="acessarDescJogo2()">
+                            Saiba mais
+                        </button>
+                    </div>
+
+                </div> -->
+
+            </div>
+        </div>
+
+        <div class="sobre-jogos">
+
+            <div id="hist_curta" class="descricao">
+
+                <div class="coluna1">
+                    <h2>O Viajante:</h2>
+
+                    <p>"O Viajante" é um jogo curto de história interativa, ou seja, você escolhe os rumos que ela vai
+                        tomar. A sinopse da história é: um jovem chamado Leonardo vivia sua vida normalmente, sendo um
+                        estudante de 18 anos, no início do ensino superior, até que um dia, enquanto voltava para casa,
+                        um portal surge em sua frente, com um homem suplicando por sua ajuda! Você irá decidir quais as
+                        ações que o protagonista terá perante as situações inesperadas que irão acontecer, como por
+                        exemplo, aceitar ou não o pedido do homem misterioso. Mas lembre-se, cada escolha sua irá mudar
+                        para sempre a vida de Leonardo...</p>
+
+                    <button onclick="acessarJogar()">
+                        Jogue agora!
+                    </button>
+                </div>
+
+                <div class="coluna2"></div>
+
+            </div>
+
+            <!-- <div id="hist_longa" class="descricao">
+                Descrição de "House of Secrets"
+
+                <button onclick="acessarJogar()">
+                    Jogue agora!
+                </button>
+            </div> -->
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>StoryTellers© - criado por Lucas Carvalho - 2023</p>
+
+        <div class="redes">
+            <img onclick="acessarInstagram()" src="../assets/Imagens-Home/instagram.png" alt="ícone Instagram">
+            <img onclick="acessarGitHub()" src="../assets/Imagens-Home/github.png" alt="ícone GitHub">
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+<script>
+
+    var idUsuario = sessionStorage.getItem('idUsuario');
+    var nomeUsuario = sessionStorage.getItem('nomeUsuario');
+
+    window.addEventListener('load', () => {
+        if (idUsuario) {
+            navbar.innerHTML = `
+            <h1>
+                <a href="../index.html">
+                    StoryTellers
+                </a>
+            </h1>
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#jogar">
+                        Jogar
+                    </a>
+                </li>
+                <li>|</li>
+                <li>
+                    Olá, ${nomeUsuario}
+                </li>
+                <li>-</li>
+                <li>
+                    <a onclick="encerrarSessao()">
+                        Sair
+                    </a>
+                </li>
+            </ul>
+        `;
+        }
+    })
+
+    function encerrarSessao() {
+        sessionStorage.removeItem('idUsuario');
+        sessionStorage.removeItem('nomeUsuario');
+        window.location.reload();
+    }
+
+    function abrirErroLogin() {
+        background_aviso.style.display = 'flex';
+        body.style.overflow = 'hidden';
+    }
+
+    function fecharErroLogin() {
+        background_aviso.style.display = 'none';
+        body.style.overflow = 'auto';
+    }
+
+    function acessarPagJogo1() {
+        if (idUsuario) {
+            sessionStorage.setItem("idJogo", 1);
+            window.location.href = "o-viajante.html";
+        } else {
+            abrirErroLogin();
+        }
+    }
+
+    function acessarDescJogo1() {
+        window.location.href = "#hist_curta";
+    }
+
+    function acessarPagJogo2() {
+        window.location.href = "house-of-secrets.html";
+    }
+
+    function acessarDescJogo2() {
+        window.location.href = "#hist_longa";
+    }
+
+    function acessarJogar() {
+        window.location.href = "#jogar";
+    }
+
+    function acessarInstagram() {
+        window.location.href = 'https://www.instagram.com/lcmendes10/';
+    }
+
+    function acessarGitHub() {
+        window.location.href = 'https://github.com/LucasCMendes10';
+    }
+
+</script>

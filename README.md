@@ -1,1 +1,1 @@
-# projeto-individual-storytellers
+# StoryTellers
